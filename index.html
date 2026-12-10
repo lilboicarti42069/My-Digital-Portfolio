@@ -146,6 +146,8 @@ body{position:relative;overflow-x:hidden}
 .car-dots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
 .car-dots button{width:.6rem;height:.6rem;padding:0;border-radius:50%;border:0;background:#3a3a3a;cursor:pointer}
 .car-dots button[aria-current="true"]{background:#3B82F6}
+.cap-shot{border-bottom:1px solid var(--line)}
+.cap-shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
 .cap-body{padding:1.5rem}
 .cap-body h3{margin-bottom:.75rem}
 .cap-body p+p{margin-top:.75rem}
@@ -341,9 +343,16 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       <h2 id="proj-h">Exemplary academic work</h2>
       <p class="muted lead">My best pieces of work. Examples include a capstone project, case studies, class reports and website designs, each with a link.</p>
       <h3 class="sub">Individual work</h3>
-      <ul class="projects">
-          <li style="--c:#2B44FF"><div class="thumb"><img src="images/DigitalPortfolio.png" alt="Screenshot of the My Digital Portfolio website home page" loading="lazy"></div><div class="body"><h3>My Digital Portfolio</h3><p class="muted">This website: a personal portfolio presenting my background, skills, internship learning, academic work, reflections, and an electronic resume that can be printed directly from the page.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="https://github.com/lilboicarti42069/My-Digital-Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></div></div></li>
-      </ul>
+      <article class="capstone">
+        <div class="cap-shot"><img src="images/DigitalPortfolio.png" alt="Screenshot of the My Digital Portfolio website home page" loading="lazy"></div>
+        <div class="cap-body">
+          <h3>My Digital Portfolio</h3>
+          <p class="muted">This website: a personal portfolio presenting my background, skills, internship learning, academic work, reflections, and an electronic resume that can be printed directly from the page.</p>
+          <p class="muted">It is built with plain HTML, CSS and JavaScript. It includes a page-wide parallax background, a screenshot slider for my capstone project, and a chat assistant that answers questions about me.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="links"><a href="https://github.com/lilboicarti42069/My-Digital-Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></div>
+        </div>
+      </article>
       <h3 class="sub">Group work</h3>
       <article class="capstone">
         <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Capstone project screenshots">
