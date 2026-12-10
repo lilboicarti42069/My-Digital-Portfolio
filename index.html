@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antonio V. Almazar III — Portfolio</title>
 <meta name="description" content="Portfolio of Antonio V. Almazar III: about, technical skills, internship, projects, and resume.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Antonio V. Almazar III — Portfolio">
+<meta property="og:description" content="Aspiring Quality Assurance Engineer. Internship learning, academic work, reflections, and resume.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/DigitalPortfolio.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,12 +35,13 @@ nav a{text-decoration:none;font-weight:500;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 
 .hero{padding:clamp(3rem,9vw,7rem) 0 clamp(3rem,8vw,6rem)}
-.hero h1{font:800 clamp(2.75rem,10.5vw,8.5rem)/.9 var(--display);letter-spacing:-.04em;font-variation-settings:"opsz" 96}
+.hero h1{font:800 clamp(2.5rem,8.6vw,6.75rem)/.95 var(--display);text-wrap:balance;letter-spacing:-.04em;font-variation-settings:"opsz" 96}
 .hero h1 span{display:block}
 .hero h1 .soft{color:#3B82F6}
 .hero p{max-width:34rem;font-size:1.25rem;line-height:1.5;margin-top:2.5rem}
 
 section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+h2,h3{text-wrap:balance}
 h2{font:700 clamp(1.75rem,4vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:2.5rem}
 h3{font:700 1.25rem/1.25 var(--display);letter-spacing:-.01em}
 .muted{color:var(--muted)}
@@ -71,9 +77,10 @@ h3{font:700 1.25rem/1.25 var(--display);letter-spacing:-.01em}
 .timeline .learned{max-width:40rem;margin-bottom:.75rem}
 .timeline .tags{padding:0;max-width:none}
 .timeline .tags li{display:block;padding:.3rem .9rem;border:1px solid var(--line)}
-.projects{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem}
+.projects{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.5rem}
 .projects li{border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .projects .thumb{aspect-ratio:16/9;background:var(--c);transition:filter .25s}
+.projects .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .projects li:hover .thumb{filter:brightness(1.1)}
 .projects .body{padding:1.25rem 1.25rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
 .projects .links{display:flex;gap:1.25rem;margin-top:auto;padding-top:.5rem;font-weight:600}
@@ -84,6 +91,10 @@ h3{font:700 1.25rem/1.25 var(--display);letter-spacing:-.01em}
 .resume p{max-width:34rem;margin-bottom:1.75rem}
 .contact{margin-top:2rem;color:var(--muted)}
 footer .name{color:#3B82F6}
+.foot-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.foot-nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+.foot-nav a:hover{color:#3B82F6}
+.foot-nav .to-top{margin-left:auto;color:var(--ink)}
 .social{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
 .social a{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font-weight:500;transition:color .2s,border-color .2s,transform .2s}
 .social a:hover{color:#3B82F6;border-color:#3B82F6;transform:translateY(-2px)}
@@ -116,23 +127,88 @@ body{position:relative;overflow-x:hidden}
 .hero h1 .shine{width:fit-content}
 
 /* Justified body copy */
-.shots figcaption p,.timeline .learned,.timeline .points li,.about p,.cards p,.projects .body>p,.hero p,.lead{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
-@media (max-width:480px){.shots figcaption p,.timeline .learned,.timeline .points li,.about p,.cards p,.projects .body>p,.hero p,.lead{text-align:left}}
+.shots figcaption p,.timeline .learned,.timeline .points li,.about p,.cards p,.projects .body>p,.lead{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:480px){.shots figcaption p,.timeline .learned,.timeline .points li,.about p,.cards p,.projects .body>p,.lead{text-align:left}}
+
+/* Capstone carousel */
+.capstone{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(20,20,20,.6)}
+.carousel{position:relative;border-bottom:1px solid var(--line)}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
+.car-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f3f4f6}
+.slide figcaption{padding:1rem 1.25rem 3.25rem;color:var(--muted);font-size:.9375rem;min-height:6.5rem}
+.car-btn{position:absolute;top:calc(50% - 3rem);transform:translateY(-50%);width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:1.75rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 .2rem;transition:background .2s}
+.car-btn:hover{background:#3B82F6}
+.car-btn.prev{left:.75rem}.car-btn.next{right:.75rem}
+.car-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1.25rem}
+.car-count{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.car-dots{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+.car-dots button{width:.6rem;height:.6rem;padding:0;border-radius:50%;border:0;background:#3a3a3a;cursor:pointer}
+.car-dots button[aria-current="true"]{background:#3B82F6}
+.cap-body{padding:1.5rem}
+.cap-body h3{margin-bottom:.75rem}
+.cap-body p+p{margin-top:.75rem}
+.cap-body strong{color:var(--ink)}
+.cap-body .tags{margin:1.25rem 0}
+.cap-body .links{display:flex;gap:1.25rem;font-weight:600}
+.cap-body .links a{color:#3B82F6}
+.cap-body>p{text-align:justify;text-justify:inter-word;hyphens:auto}
+@media (max-width:480px){.cap-body>p{text-align:left}.car-btn{width:2.25rem;height:2.25rem}}
 
 /* Internship screenshots, cards, headings */
 h3.sub{margin:2.75rem 0 1.25rem}
 .lead{max-width:40rem;margin:-1.25rem 0 1.5rem}
 h3.sub+.lead{margin-top:-.5rem}
 .opt{font:600 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;margin-left:.6rem;vertical-align:middle}
-.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem}
-.shots figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;height:100%}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.5rem;align-items:start}
+.shots figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .shots .shot{aspect-ratio:16/9;background:var(--panel);display:grid;place-items:center;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
 .shots .shot img{width:100%;height:100%;object-fit:contain}
 .shots figcaption{padding:1.1rem 1.25rem 1.4rem}
 .shots figcaption h3{margin-bottom:.4rem}
+.ext{color:#3B82F6;text-decoration:underline;text-underline-offset:.2em}
+.ext:hover{color:var(--ink)}
+.cards .steps{padding-left:1.1rem;text-align:justify;text-justify:inter-word;hyphens:auto}
+.cards .steps li{border:0;padding:.35rem 0;border-radius:0}
+.cards .steps li::marker{color:#3B82F6}
+.cards .steps strong{color:var(--ink)}
+.cards p+p{margin-top:.75rem}
+.shots figcaption p+p{margin-top:.75rem}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.5rem}
 .cards li{border:1px solid var(--line);border-radius:6px;padding:1.5rem}
 .cards h3{margin-bottom:.6rem}
+
+/* Chat assistant */
+.chat{position:fixed;right:max(2.5rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;font-family:var(--body)}
+.chat-toggle{display:flex;align-items:center;gap:.6rem;border:0;cursor:pointer;background:#3B82F6;color:#fff;font:600 1rem var(--body);padding:.85rem 1.2rem;border-radius:999px;box-shadow:0 8px 24px rgba(59,130,246,.35);transition:transform .2s,box-shadow .2s}
+.chat-toggle:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(59,130,246,.45)}
+.chat-toggle svg{width:1.25rem;height:1.25rem}
+.chat-panel{position:absolute;right:0;bottom:calc(100% + .75rem);width:min(23rem,calc(100vw - 3.5rem));height:min(32rem,calc(100vh - 8rem));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.chat-head strong{font:700 1rem var(--display)}
+.chat-head small{display:block;color:var(--muted);font-size:.8125rem}
+.chat-close{background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;padding:.25rem .5rem;border-radius:6px}
+.chat-close:hover{color:var(--ink)}
+.chat-log{flex:1 1 0;min-height:7rem;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.msg{max-width:88%;padding:.65rem .9rem;border-radius:14px;font-size:.9375rem;line-height:1.45;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:#1f1f1f;border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:#3B82F6;color:#fff;border-bottom-right-radius:4px}
+.msg a{color:#7fb1ff;text-underline-offset:.2em}
+.msg .links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.msg .links a{border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;text-decoration:none;font-size:.875rem}
+.msg .links a:hover{border-color:#3B82F6}
+.chips[hidden]{display:none}
+.chips{flex:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .75rem}
+.chips button{background:none;border:1px solid var(--line);color:var(--ink);font:500 .8125rem var(--body);padding:.35rem .75rem;border-radius:999px;cursor:pointer}
+.chips button:hover{border-color:#3B82F6;color:#7fb1ff}
+.chat-form{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:#0d0d0d;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;font:inherit;font-size:.9375rem}
+.chat-form input:focus{outline:2px solid #3B82F6;border-color:transparent}
+.chat-form button{border:0;background:#3B82F6;color:#fff;font:600 .9375rem var(--body);padding:.6rem 1.1rem;border-radius:999px;cursor:pointer}
+@media (max-width:480px){.chat-toggle span{display:none}.chat-toggle{padding:.9rem}}
+@media print{.chat{display:none!important}}
 
 /* Electronic resume */
 .btn-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
@@ -188,12 +264,11 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
   <header class="top">
     <a class="mark shine" href="#top">Antonio V. Almazar III</a>
     <nav aria-label="Main">
-      <a href="#about">About <menu type="context"></menu></a>
+      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#internship">Internship</a>
       <a href="#projects">Academic work</a>
       <a href="#reflections">Reflections</a>
-      <a href="#experiential">Experiential</a>
       <a href="#resume">Resume</a>
     </nav>
   </header>
@@ -201,15 +276,15 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
   <main id="top">
     <div class="hero">
       <h1><span>Hi, I’m</span><span class="soft shine">Antonio V. Almazar III</span></h1>
-      <p>Aspiring Quality Assurance Engineer, passionate about ensuring software quality and user satisfaction. A nerd at heart, I love diving into the technical aspects of software development and finding innovative solutions to complete tasks efficiently.</p>
+      <p>Aspiring Quality Assurance Engineer, passionate about ensuring software quality and user satisfaction. A nerd at heart, I love diving into the technical aspects of software development and finding innovative solutions to complete tasks efficiently. I'm also highly interested in learning more about AI and how it can benefit the industry.</p>
     </div>
 
     <section id="about" aria-labelledby="about-h">
       <h2 id="about-h">About me</h2>
       <div class="about">
-        <div class="photo" role="img" aria-label="Placeholder for a profile photo">
+        <div class="photo">
           <img src="images/photo.jpg" alt="Antonio V. Almazar III">
-          <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          
         </div>
         <div>
           <p>I'm Antonio V. Almazar III, a graduating fourth year Information Systems student at De La-Salle College of Saint Benilde.</p>
@@ -254,10 +329,11 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       </ul>
 
       <h3 class="sub">Tasks &amp; outputs</h3>
-      <p class="muted lead">Samples of the work I completed during my internship, with screenshots. Replace each placeholder with your own image and description.</p>
+      <p class="muted lead">Samples of the work I completed during my internship, with screenshots.</p>
       <ul class="shots">
-        <li><figure><div class="shot"><img src="images/SwiftPoint.png" alt="SwiftPoint login screen by Electronic Science" loading="lazy"></div><figcaption><h3>SwiftPoint</h3><p class="muted">I helped with quality assurance and software testing for e-Science’s SwiftPoint platform. I tested every aspect of its various modules to make sure users have a smooth, comfortable experience. I performed both automated and manual testing using Claude, and reported the issues I found as tickets in Jira.</p></figcaption></figure></li>
-        <li><figure><div class="shot"><img src="images/ImageAnnotation.png" alt="Store shelf photo with colored boxes marking each group of detected products" loading="lazy"></div><figcaption><h3>Image annotation</h3><p class="muted">I annotated photos of various sardine brands from markets and stores around the country using Roboflow. The annotations were used for AI vision training for ShelfVision, a feature of SwiftPoint.</p></figcaption></figure></li>
+        <li><figure><div class="shot"><img src="images/SwiftPoint.png" alt="SwiftPoint login screen by Electronic Science" loading="lazy"></div><figcaption><h3>SwiftPoint</h3><p class="muted">SwiftPoint is <a class="ext" href="https://electronicscience.com" target="_blank" rel="noopener noreferrer">e-Science</a>’s mobile field operations management application. It lets principals and agencies track field staff attendance and activities (time-in and time-out, breaks, leaves, itineraries and schedules) and monitor store inventory, product availability, share-of-shelf, freshness and sellout in real time. It also covers trade activity monitoring and customizable forms for reports, surveys and expense requests, and works offline, syncing once a connection returns.</p><p class="muted">As a QA intern, I tested every aspect of its various modules to make sure users have a smooth, comfortable experience. I performed both automated and manual testing using Claude, and reported the issues I found as tickets in Jira.</p>
+        </figcaption></figure></li>
+        <li><figure><div class="shot"><img src="images/ImageAnnotation.png" alt="Store shelf photo with colored boxes marking each group of detected products" loading="lazy"></div><figcaption><h3>Image annotation</h3><p class="muted">I annotated over 300 photos of various sardine brands from markets and stores around the country using Roboflow. The annotations were used for AI vision training for ShelfVision, a feature of SwiftPoint, so that it can accurately identify sardine brands on the shelf regardless of size, location, and angle.</p></figcaption></figure></li>
       </ul>
     </section>
 
@@ -266,31 +342,49 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       <p class="muted lead">My best pieces of work. Examples include a capstone project, case studies, class reports and website designs, each with a link.</p>
       <h3 class="sub">Individual work</h3>
       <ul class="projects">
-          <li style="--c:#2B44FF"><div class="thumb" aria-hidden="true"></div><div class="body"><h3>My Digital Portfolio</h3><p class="muted">This website: a personal portfolio presenting my background, skills, internship learning, academic work, reflections, and an electronic resume that can be printed directly from the page.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="https://github.com/lilboicarti42069/My-Digital-Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></div></div></li>
+          <li style="--c:#2B44FF"><div class="thumb"><img src="images/DigitalPortfolio.png" alt="Screenshot of the My Digital Portfolio website home page" loading="lazy"></div><div class="body"><h3>My Digital Portfolio</h3><p class="muted">This website: a personal portfolio presenting my background, skills, internship learning, academic work, reflections, and an electronic resume that can be printed directly from the page.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="links"><a href="https://github.com/lilboicarti42069/My-Digital-Portfolio" target="_blank" rel="noopener noreferrer">Source code</a></div></div></li>
       </ul>
       <h3 class="sub">Group work</h3>
-      <ul class="projects">
-          <li style="--c:#2E8B6A"><div class="thumb" aria-hidden="true"></div><div class="body"><h3>Capstone Project</h3><p class="muted">Our group's capstone project. Full details, my role, and project links will be added soon.</p><ul class="tags"><li>Details coming soon</li></ul></div></li>
-      </ul>
+      <article class="capstone">
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Capstone project screenshots">
+          <div class="car-track" tabindex="0" aria-label="Screenshots. Use the arrow keys or the buttons to move between them.">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="images/Home.png" alt="Home dashboard with live readings for a monitored plant" loading="lazy"><figcaption>Home: live readings from a device for the plant it monitors, including soil moisture, temperature, humidity, light and battery.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img src="images/Device%20Management.png" alt="Device management table listing registered sensor devices" loading="lazy"><figcaption>Device management: registered sensor devices with their status, battery level, last updates, and edit, delete and history actions.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img src="images/Device%20History.png" alt="Sensor history page with average conditions and irrigation suggestions" loading="lazy"><figcaption>Sensor history: average conditions compared with the plant’s ideal range, plus cultivation and irrigation suggestions.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img src="images/Device%20History%202.png" alt="Line chart of soil moisture, temperature, humidity and light over time" loading="lazy"><figcaption>Sensor data over time: a chart of soil moisture, temperature, humidity and light readings with adjustable granularity.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img src="images/Device%20History%203.png" alt="Recommended plants ranked by crop score and suitability" loading="lazy"><figcaption>Plant recommendations: crops ranked by crop score and suitability, based on the device’s average sensor data.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img src="images/Plant%20Database.png" alt="Plant database with search and season filter" loading="lazy"><figcaption>Plant database: browse and search crops, with a season filter.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img src="images/Plant%20Details.png" alt="Plant details page showing ideal ranges and cultivation tips" loading="lazy"><figcaption>Plant details: ideal soil moisture, temperature, humidity and light ranges, with cultivation and propagation tips.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img src="images/Forum.png" alt="Community forum with threads and category filters" loading="lazy"><figcaption>Community forum: users can start threads, filter by category and share harvests and questions.</figcaption></figure>
+          </div>
+          <button class="car-btn prev" type="button" aria-label="Previous screenshot">‹</button>
+          <button class="car-btn next" type="button" aria-label="Next screenshot">›</button>
+          <div class="car-bar"><span class="car-count" aria-live="polite">1 / 8</span><div class="car-dots"></div></div>
+        </div>
+        <div class="cap-body">
+          <h3>Smart Farming Solutions for Sustainable Urban Agriculture in Metro Manila</h3>
+          <p class="muted">A group capstone project for the Bachelor of Science in Information Systems at De La Salle College of Saint Benilde, completed with three groupmates. The project is a Centralized Farm Management Dashboard, an IoT-integrated platform that helps urban farmers monitor their plants and make better decisions.</p>
+          <p class="muted">IoT sensors and weather APIs track soil moisture, temperature, humidity and light. The system compares these readings against a plant database to recommend suitable crops and irrigation schedules, with automated alerts and cloud storage behind a web and mobile dashboard. It was developed using the Waterfall Software Development Lifecycle.</p>
+          <p class="muted"><strong>My role:</strong> I was mainly responsible for the device itself. It is built around an ESP8266 microcontroller connected to a capacitive soil moisture sensor, a BH1750 light (lux) sensor and a DHT22 temperature and humidity sensor, and it runs on a rechargeable 18650 lithium battery with a power switch. The ESP8266 reads the sensors and sends the data over Wi-Fi through AWS to our database, which feeds the dashboard. I also helped develop both the database and the website.</p>
+          <ul class="tags"><li>IoT</li><li>ESP8266</li><li>Soil moisture, lux, temperature &amp; humidity sensors</li><li>Web &amp; mobile dashboard</li><li>Weather APIs</li><li>AWS</li><li>Database</li><li>Waterfall SDLC</li></ul>
+          <div class="links"><a href="Smart%20Farming%20Solutions%20for%20Sustainable%20Urban%20Agriculture%20in%20Metro%20Manila.docx" download="Smart Farming Solutions for Sustainable Urban Agriculture in Metro Manila.docx">Download capstone paper (DOCX)</a></div>
+        </div>
+      </article>
     </section>
 
     <section id="reflections" aria-labelledby="refl-h">
       <h2 id="refl-h">Reflections on college life</h2>
       <ul class="cards">
-        <li><h3>Lessons learned</h3><p class="muted">Write about the most important lessons college taught you, in class and outside it.</p></li>
-        <li><h3>Career goals</h3><p class="muted">I aim to grow as a Quality Assurance Engineer who helps teams ship reliable, user-focused software. Add your short-term and long-term goals here.</p></li>
-        <li><h3>Personal commitment statement</h3><p class="muted">Write the commitments you are making to yourself and to your future workplace.</p></li>
-        <li><h3>Next steps</h3><p class="muted">List the concrete steps you will take after graduation.</p></li>
-      </ul>
-    </section>
-
-    <section id="experiential" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experiential learning <span class="opt">Optional</span></h2>
-      <ul class="cards">
-        <li><h3>Volunteer work</h3><p class="muted">Describe what you did, where, when, and what it taught you.</p></li>
-        <li><h3>Student organizations</h3><p class="muted">Name the organization, your role, and what you contributed or learned.</p></li>
-        <li><h3>Sports</h3><p class="muted">Describe the sport, the team, and what it taught you about discipline and teamwork.</p></li>
-        <li><h3>Field trips</h3><p class="muted">Describe where you went and what you took away from the visit.</p></li>
+        <li><h3>Lessons learned</h3><p class="muted">The most important lesson I learned during my time at Benilde is to be on time. I learned it the hard way: during my internship, missing a deadline or a task had a real effect on the whole project, because other people’s work depended on mine being finished when I said it would be.</p><p class="muted">A clear example happened while I was annotating images. The rest of the team was doing production testing at the same time, and by the time I finished the annotations, I wasn’t able to fully test all of my tickets. One of them, an issue that had been fixed in QA and UAT, still made it into production. That made me realize I needed to balance my time so that every task I own gets finished properly, not only the one in front of me.</p><p class="muted">That experience taught me that punctuality means more than showing up on time. It means respecting my teammates’ time, delivering what I committed to, and speaking up early when something is at risk of slipping. This matters especially in quality assurance, where testing sits between development and release, so one delay can hold up a whole team. Since then, I plan my work ahead, break big tasks into smaller steps, and communicate early, and I carry this habit into every project and workplace I join.</p></li>
+        <li><h3>Career goals</h3><p class="muted">I aim to grow into a quality assurance engineer who helps teams release software people can trust. To get there, I want to keep improving my logical thinking, my curiosity and, most importantly, my eye for detail. Good testing means asking “what if?”, questioning assumptions and noticing the small things others overlook, so that when users finally use a system, minimal to no bugs are found under normal circumstances.</p><p class="muted">In the short term, I want to deepen my hands-on skills in manual and regression testing, test case design, SQL and API testing, and keep learning from the teams I work with. In the long term, I want to take on more responsibility, from owning the quality of a whole module to helping shape how a team tests.</p><p class="muted">I also strive to bring AI fully into quality assurance to improve workflow and efficiency. My internship showed me what this can look like: using Claude for automated and manual testing, and contributing to AI vision training for ShelfVision. I want to keep learning how AI can take over repetitive checks and help find issues sooner, so testers can spend more time on judgment, exploration and the cases that matter most.</p></li>
+        <li><h3>Personal commitment statement</h3><p class="muted">I commit to myself that I will be successful and that I will be good at what I do, no matter how much it takes from me. I want to become a person others can look up to because of the work I do and the quality I put into it.</p><p class="muted">Before I get there, I must be honest about my own shortcomings. I will fix my issues and improve myself little by little, one habit and one lesson at a time, so that I am ready and reliable by the time I join the workforce.</p></li>
+        <li><h3>Next steps</h3><p class="muted">After graduation, these are the steps I will take:</p><ul class="steps muted">
+          <li><strong>Gather various certifications.</strong> I will earn certifications in quality assurance, software testing and related fields to build on what I learned in school and my internship, and to show employers my skills are recognized.</li>
+          <li><strong>Learn more about AI and how to make it efficient and fully automated.</strong> I will keep studying how AI can handle repetitive work, speed up testing and help find issues sooner, so I can help bring it fully into quality assurance.</li>
+          <li><strong>Soul searching, finding new hobbies and exploring the world.</strong> I will take time to know myself better, try new hobbies and see new places, so I start my career with a clear mind and a fresh perspective.</li>
+          <li><strong>Practice my coding and non-coding capabilities.</strong> I will keep sharpening my technical skills, such as scripting, SQL and test automation, alongside the skills that shape how I work with people, such as communication, time management and attention to detail.</li>
+        </ul>
+        </li>
       </ul>
     </section>
 
@@ -299,7 +393,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       <p class="no-print">View my resume below, print it straight from this page, or download it as a PDF.</p>
       <div class="btn-row no-print">
         <button class="btn" type="button" onclick="window.print()">Print resume</button>
-        <a class="btn ghost" href="resume.pdf" download="Antonio-V-Almazar-III-Resume.pdf">Download PDF</a>
+        <a class="btn ghost" href="ALMAZAR_ANTONIOIII_RESUME.pdf" download="ALMAZAR_ANTONIOIII_RESUME.pdf">Download PDF</a>
       </div>
 
       <article class="cv" id="cv" aria-label="Resume of Antonio V. Almazar III">
@@ -316,7 +410,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
         <p><strong>De La Salle College of Saint Benilde</strong><br>Information Systems, fourth year (graduating)</p>
 
         <h4>Experience</h4>
-        <p><strong>Intern, Quality Assurance</strong>, e-Science Corporation, Muntinlupa, Alabang<br><span class="cv-when">October 2026 – December 2026</span></p>
+        <p><strong>Intern, Quality Assurance</strong>, <a class="ext" href="https://electronicscience.com" target="_blank" rel="noopener noreferrer">e-Science Corporation</a>, Muntinlupa, Alabang<br><span class="cv-when">October 2026 – December 2026</span></p>
         <ul>
           <li>Performed manual and regression testing and validated AI-powered image recognition features.</li>
           <li>Created and executed test cases; identified, documented, and reported software defects.</li>
@@ -332,6 +426,15 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
   </main>
 
   <footer>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#internship">Internship</a>
+      <a href="#projects">Academic work</a>
+      <a href="#reflections">Reflections</a>
+      <a href="#resume">Resume</a>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </nav>
     <ul class="social" aria-label="Contact links">
       <li><a href="https://github.com/lilboicarti42069" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
       <li><a href="https://www.linkedin.com/in/antonio-iii-almazar-7251ab315/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a></li>
@@ -339,6 +442,21 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
     </ul>
     <p>© <span id="yr">2026</span> <span class="name shine">Antonio V. Almazar III</span></p>
   </footer>
+</div>
+
+<div class="chat" id="chat">
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Ask about Antonio" hidden>
+    <div class="chat-head"><div><strong>Ask about Antonio</strong><small>Answers come from this portfolio</small></div><button class="chat-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+    <div class="chips" id="chat-chips"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" placeholder="Ask a question…" aria-label="Your question" maxlength="200">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask about me</span>
+  </button>
 </div>
 
 <script>
@@ -370,6 +488,105 @@ document.getElementById("yr").textContent=new Date().getFullYear();
     addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
     update();
   }
+})();
+
+// Chat assistant: answers common questions using the facts on this page (no server needed)
+(function(){
+  const EMAIL="https://mail.google.com/mail/?view=cm&fs=1&to=Dietheralmazar@gmail.com";
+  const GH="https://github.com/lilboicarti42069", LI="https://www.linkedin.com/in/antonio-iii-almazar-7251ab315/";
+  const RESUME="ALMAZAR_ANTONIOIII_RESUME.pdf";
+  const KB=[
+    {k:["hi$","hello$","hey$","good morning","good afternoon"],a:"Hi! I can answer questions about Antonio: his background, internship, skills, goals and more. What would you like to know?"},
+    {g:1,k:["who","about","introduce","tell me","yourself","antonio","what does he do","what do you do","does he do"],a:"Antonio V. Almazar III is a graduating fourth year Information Systems student at De La Salle College of Saint Benilde and an aspiring Quality Assurance Engineer. He loves the technical side of software development and is highly interested in AI and how it can benefit the industry.",l:[["About me","#about"]]},
+    {k:["school","study","student","college","universit","benilde","degree","course","graduat","education"],a:"He is a graduating fourth year Information Systems student at De La Salle College of Saint Benilde.",l:[["About me","#about"]]},
+    {k:["intern","e-science","escience","electronic science","experience","company","job","work experience"],a:"From October to December 2026, Antonio was a Quality Assurance intern at e-Science Corporation in Muntinlupa, Alabang. He did manual and regression testing, validated AI-powered image recognition features, wrote and ran test cases, documented defects and verified database records.",l:[["Internship","#internship"]]},
+    {k:["swiftpoint","swift point","field operation","modules"],a:"SwiftPoint is e-Science's mobile field operations management app for tracking field staff attendance and activities and monitoring store inventory in real time. As a QA intern, Antonio tested every aspect of its modules, using both automated and manual testing with Claude, and reported issues as tickets in Jira.",l:[["Tasks & outputs","#internship"]]},
+    {k:["annotat","roboflow","shelfvision","shelf vision","sardine","vision"],a:"Antonio annotated over 300 photos of sardine brands from markets and stores around the country using Roboflow. The annotations trained ShelfVision, a feature of SwiftPoint, to identify sardine brands on the shelf regardless of size, location and angle.",l:[["Tasks & outputs","#internship"]]},
+    {k:["tool","jira","postman","sql","confluence","aws","gitbucket","sourcetree","vs code","visual studio","software does"],a:"During his internship he used Jira for bug tracking, Confluence for documentation, SQL for database checks, Postman for API testing, AWS S3 and CloudWatch for cloud tasks, plus Visual Studio Code, GitBucket, SourceTree and Claude Code.",l:[["Internship","#internship"]]},
+    {k:["skill","testing","qa$","quality","regression","strength","good at","expert"],a:"Antonio's focus is quality assurance: manual and regression testing, test case design, defect management, API testing and database validation. He also has experience with AI-assisted testing.",l:[["Skills","#skills"],["Internship","#internship"]]},
+    {k:["ai$","artificial","claude","machine learning","automat"],a:"Antonio is highly interested in learning more about AI and how it can benefit the industry. He has used Claude for automated and manual testing and contributed to AI vision training for ShelfVision. His goal is to bring AI fully into quality assurance to improve workflow and efficiency.",l:[["Career goals","#reflections"]]},
+    {k:["career","goal","aspire","future","dream","plan to","ambition"],a:"Antonio aims to grow his QA skills, logical thinking, curiosity and especially his eye for detail, so users find minimal to no bugs under normal circumstances. He also wants to bring AI fully into quality assurance.",l:[["Reflections","#reflections"]]},
+    {k:["lesson","deadline","on time","mistake","weakness","improve","challenge","learned"],a:"His most important lesson from Benilde is to be on time. During his internship, missing a deadline or task affected the whole project, and one fixed issue still reached production because he couldn't finish testing all his tickets. It taught him to balance his time and communicate early.",l:[["Lessons learned","#reflections"]]},
+    {k:["commit","motivat","success","values","promise"],a:"Antonio is committed to being successful and good at what he does no matter what it takes, and to improving himself little by little before joining the workforce.",l:[["Reflections","#reflections"]]},
+    {k:["next step","after graduation","certif","hobb","what's next","whats next"],a:"After graduation, he plans to gather certifications, learn more about AI and how to make it efficient and fully automated, take time for soul searching, new hobbies and exploring the world, and keep practicing his coding and non-coding skills.",l:[["Next steps","#reflections"]]},
+    {k:["capstone","smart farm","farming","farm","iot","urban agri","sensor","thesis"],a:"Antonio's group capstone is \"Smart Farming Solutions for Sustainable Urban Agriculture in Metro Manila\", a Centralized Farm Management Dashboard. It uses IoT sensors and weather APIs to track soil moisture, temperature, humidity and light, then compares them against a plant database to recommend crops and irrigation schedules. It was built with the Waterfall SDLC, with a web and mobile dashboard, cloud storage and automated alerts. Antonio mainly handled the device itself: an ESP8266 microcontroller with soil moisture, light (lux), and temperature and humidity sensors, powered by a rechargeable battery, which sent its data through AWS to the project database. He also helped develop both the database and the website.",l:[["See the capstone","#projects"],["Download paper","Smart%20Farming%20Solutions%20for%20Sustainable%20Urban%20Agriculture%20in%20Metro%20Manila.docx"]]},
+    {k:["project","portfolio","academic","sample","built"],a:"His academic work includes this digital portfolio (individual) and his group capstone project, a smart farming dashboard for urban agriculture.",l:[["Academic work","#projects"],["Source code",GH+"/My-Digital-Portfolio"]]},
+    {k:["resume","cv$","curriculum","download","pdf"],a:"You can view the resume on this page, print it, or download it as a PDF.",l:[["Electronic resume","#resume"],["Download PDF",RESUME]]},
+    {k:["contact","email","e-mail","reach","hire","hiring","message","linkedin","github","social","available"],a:"You can reach Antonio by email, or find him on LinkedIn and GitHub.",l:[["Email",EMAIL],["LinkedIn",LI],["GitHub",GH]]}
+  ];
+  const FALLBACK={a:"I'm not sure about that one. I can answer questions about Antonio's background, internship, skills, goals and projects. For anything else, you can contact him directly.",l:[["Email",EMAIL],["LinkedIn",LI]]};
+  const CHIPS=["Who is Antonio?","What did he do in his internship?","What are his career goals?","How can I contact him?"];
+
+  const $=id=>document.getElementById(id);
+  const panel=$("chat-panel"),toggle=$("chat-toggle"),log=$("chat-log"),form=$("chat-form"),input=$("chat-input"),chips=$("chat-chips");
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+
+  function match(q){
+    q=q.toLowerCase();
+    let best=null,bestScore=0;
+    for(const e of KB){
+      let score=0;
+      for(const k of e.k){
+        const exact=k.endsWith("$"), w=exact?k.slice(0,-1):k;
+        if(new RegExp("\\b"+esc(w)+(exact?"\\b":"")).test(q)) score+=w.length>3?2:1;
+      }
+      if(e.g)score*=.4;
+      if(score>bestScore){best=e;bestScore=score}
+    }
+    return best||FALLBACK;
+  }
+  function add(text,who,links){
+    const m=document.createElement("div");m.className="msg "+who;
+    const p=document.createElement("div");p.textContent=text;m.appendChild(p);
+    if(links&&links.length){
+      const box=document.createElement("div");box.className="links";
+      links.forEach(([label,href])=>{
+        const a=document.createElement("a");a.textContent=label;a.href=href;
+        if(/^https?:/.test(href)){a.target="_blank";a.rel="noopener noreferrer"}
+        else if(href.startsWith("#")){a.addEventListener("click",()=>setOpen(false))}
+        else{a.download=""}
+        box.appendChild(a);
+      });
+      m.appendChild(box);
+    }
+    log.appendChild(m);log.scrollTop=log.scrollHeight;
+  }
+  function ask(q){
+    q=q.trim();if(!q)return;
+    add(q,"me");chips.hidden=true;
+    const r=match(q);
+    setTimeout(()=>add(r.a,"bot",r.l),350);
+  }
+  function setOpen(o){
+    panel.hidden=!o;toggle.setAttribute("aria-expanded",String(o));
+    if(o){
+      if(!log.children.length){add("Hi! I'm a simple assistant that answers questions about Antonio using the information on this page. Try one of the questions below, or type your own.","bot")}
+      input.focus();
+    }else{toggle.focus()}
+  }
+  CHIPS.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.addEventListener("click",()=>ask(c));chips.appendChild(b)});
+  toggle.addEventListener("click",()=>setOpen(panel.hidden));
+  panel.querySelector(".chat-close").addEventListener("click",()=>setOpen(false));
+  form.addEventListener("submit",e=>{e.preventDefault();ask(input.value);input.value=""});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)setOpen(false)});
+})();
+
+// Capstone carousel: swipe, buttons, dots and arrow keys
+(function(){
+  const root=document.querySelector(".carousel");if(!root)return;
+  const track=root.querySelector(".car-track"),slides=[...track.children],n=slides.length;
+  const count=root.querySelector(".car-count"),dots=root.querySelector(".car-dots");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let idx=0;
+  const go=i=>{i=(i+n)%n;track.scrollTo({left:i*track.clientWidth,behavior:reduce?"auto":"smooth"})};
+  const mark=i=>{idx=i;count.textContent=(i+1)+" / "+n;[...dots.children].forEach((d,k)=>d.setAttribute("aria-current",String(k===i)))};
+  slides.forEach((_,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Go to screenshot "+(i+1));b.addEventListener("click",()=>go(i));dots.appendChild(b)});
+  root.querySelector(".prev").addEventListener("click",()=>go(idx-1));
+  root.querySelector(".next").addEventListener("click",()=>go(idx+1));
+  track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(idx-1)}else if(e.key==="ArrowRight"){e.preventDefault();go(idx+1)}});
+  let t=false;
+  track.addEventListener("scroll",()=>{if(t)return;t=true;requestAnimationFrame(()=>{t=false;mark(Math.round(track.scrollLeft/track.clientWidth))})},{passive:true});
+  mark(0);
 })();
 </script>
 </body>
