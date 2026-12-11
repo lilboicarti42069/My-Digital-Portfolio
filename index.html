@@ -48,7 +48,7 @@ h3{font:700 1.25rem/1.25 var(--display);letter-spacing:-.01em}
 
 .about{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:3rem;align-items:start}
 .photo{aspect-ratio:4/5;background:var(--panel);border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:54% center}
 .about p{max-width:36rem}
 .about p+p{margin-top:1rem}
 
@@ -136,6 +136,7 @@ body{position:relative;overflow-x:hidden}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
 .car-track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.slide.devshot img{background:#000}
 .slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f3f4f6}
 .slide figcaption{padding:1rem 1.25rem 3.25rem;color:var(--muted);font-size:.9375rem;min-height:6.5rem}
 .car-btn{position:absolute;top:calc(50% - 3rem);transform:translateY(-50%);width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:1.75rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 .2rem;transition:background .2s}
@@ -180,6 +181,7 @@ h3.sub+.lead{margin-top:-.5rem}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.5rem}
 .cards li{border:1px solid var(--line);border-radius:6px;padding:1.5rem}
 .cards h3{margin-bottom:.6rem}
+.cards li.wide{grid-column:1/-1}
 
 /* Chat assistant */
 .chat{position:fixed;right:max(2.5rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;font-family:var(--body)}
@@ -285,7 +287,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       <h2 id="about-h">About me</h2>
       <div class="about">
         <div class="photo">
-          <img src="images/photo.jpg" alt="Antonio V. Almazar III">
+          <img src="images/diether2.png" alt="Antonio V. Almazar III">
           
         </div>
         <div>
@@ -317,6 +319,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
               <li>Creating and executing test cases</li>
               <li>Identifying and documenting software defects</li>
               <li>Verifying database records</li>
+              <li>Experimenting with various modules, user accounts with varying user roles, and APIs through Postman</li>
               <li>Reviewing requirements and technical documentation to ensure functionality met expected specifications</li>
             </ul>
             <h4>Tools</h4>
@@ -333,7 +336,7 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       <h3 class="sub">Tasks &amp; outputs</h3>
       <p class="muted lead">Samples of the work I completed during my internship, with screenshots.</p>
       <ul class="shots">
-        <li><figure><div class="shot"><img src="images/SwiftPoint.png" alt="SwiftPoint login screen by Electronic Science" loading="lazy"></div><figcaption><h3>SwiftPoint</h3><p class="muted">SwiftPoint is <a class="ext" href="https://electronicscience.com" target="_blank" rel="noopener noreferrer">e-Science</a>’s mobile field operations management application. It lets principals and agencies track field staff attendance and activities (time-in and time-out, breaks, leaves, itineraries and schedules) and monitor store inventory, product availability, share-of-shelf, freshness and sellout in real time. It also covers trade activity monitoring and customizable forms for reports, surveys and expense requests, and works offline, syncing once a connection returns.</p><p class="muted">As a QA intern, I tested every aspect of its various modules to make sure users have a smooth, comfortable experience. I performed both automated and manual testing using Claude, and reported the issues I found as tickets in Jira.</p>
+        <li><figure><div class="shot"><img src="images/SwiftPoint.png" alt="SwiftPoint login screen by Electronic Science" loading="lazy"></div><figcaption><h3>SwiftPoint</h3><p class="muted">SwiftPoint is <a class="ext" href="https://electronicscience.com" target="_blank" rel="noopener noreferrer">e-Science</a>’s mobile field operations management application. It lets principals and agencies track field staff attendance and activities (time-in and time-out, breaks, leaves, itineraries and schedules) and monitor store inventory, product availability, share-of-shelf, freshness and sellout in real time. It also covers trade activity monitoring and customizable forms for reports, surveys and expense requests, and works offline, syncing once a connection returns.</p><p class="muted">As a QA intern, I tested every aspect of its various modules to make sure users have a smooth, comfortable experience. I experimented with different user accounts and user roles to see how each one behaves, and tested its APIs through Postman.I performed both automated and manual testing using Claude, and reported the issues I found as tickets in Jira.</p>
         </figcaption></figure></li>
         <li><figure><div class="shot"><img src="images/ImageAnnotation.png" alt="Store shelf photo with colored boxes marking each group of detected products" loading="lazy"></div><figcaption><h3>Image annotation</h3><p class="muted">I annotated over 300 photos of various sardine brands from markets and stores around the country using Roboflow. The annotations were used for AI vision training for ShelfVision, a feature of SwiftPoint, so that it can accurately identify sardine brands on the shelf regardless of size, location, and angle.</p></figcaption></figure></li>
       </ul>
@@ -355,26 +358,30 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
       </article>
       <h3 class="sub">Group work</h3>
       <article class="capstone">
-        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Capstone project screenshots">
-          <div class="car-track" tabindex="0" aria-label="Screenshots. Use the arrow keys or the buttons to move between them.">
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 8"><img src="images/Home.png" alt="Home dashboard with live readings for a monitored plant" loading="lazy"><figcaption>Home: live readings from a device for the plant it monitors, including soil moisture, temperature, humidity, light and battery.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 8"><img src="images/Device%20Management.png" alt="Device management table listing registered sensor devices" loading="lazy"><figcaption>Device management: registered sensor devices with their status, battery level, last updates, and edit, delete and history actions.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 8"><img src="images/Device%20History.png" alt="Sensor history page with average conditions and irrigation suggestions" loading="lazy"><figcaption>Sensor history: average conditions compared with the plant’s ideal range, plus cultivation and irrigation suggestions.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 8"><img src="images/Device%20History%202.png" alt="Line chart of soil moisture, temperature, humidity and light over time" loading="lazy"><figcaption>Sensor data over time: a chart of soil moisture, temperature, humidity and light readings with adjustable granularity.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 8"><img src="images/Device%20History%203.png" alt="Recommended plants ranked by crop score and suitability" loading="lazy"><figcaption>Plant recommendations: crops ranked by crop score and suitability, based on the device’s average sensor data.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 8"><img src="images/Plant%20Database.png" alt="Plant database with search and season filter" loading="lazy"><figcaption>Plant database: browse and search crops, with a season filter.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="7 of 8"><img src="images/Plant%20Details.png" alt="Plant details page showing ideal ranges and cultivation tips" loading="lazy"><figcaption>Plant details: ideal soil moisture, temperature, humidity and light ranges, with cultivation and propagation tips.</figcaption></figure>
-          <figure class="slide" role="group" aria-roledescription="slide" aria-label="8 of 8"><img src="images/Forum.png" alt="Community forum with threads and category filters" loading="lazy"><figcaption>Community forum: users can start threads, filter by category and share harvests and questions.</figcaption></figure>
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Capstone project photos and screenshots">
+          <div class="car-track" tabindex="0" aria-label="Photos and screenshots. Use the arrow keys or the buttons to move between them.">
+          <figure class="slide devshot" role="group" aria-roledescription="slide" aria-label="1 of 12"><img src="images/device-esp8266.jpg" alt="The ESP8266 board powered over USB with a temperature and humidity sensor attached" loading="lazy"><figcaption>The device: an ESP8266 Wi-Fi microcontroller board powered over USB, with the temperature and humidity sensor attached.</figcaption></figure>
+          <figure class="slide devshot" role="group" aria-roledescription="slide" aria-label="2 of 12"><img src="images/device-wiring.jpg" alt="The ESP8266 board wired to the sensors next to a battery holder" loading="lazy"><figcaption>Building the device: the board wired to the soil moisture, light and temperature and humidity sensors, beside the battery holder.</figcaption></figure>
+          <figure class="slide devshot" role="group" aria-roledescription="slide" aria-label="3 of 12"><img src="images/device-light-sensor.jpg" alt="Close-up of the BH1750 light sensor with soldered pins" loading="lazy"><figcaption>Close-up of the BH1750 light (lux) sensor with its soldered pins.</figcaption></figure>
+          <figure class="slide devshot" role="group" aria-roledescription="slide" aria-label="4 of 12"><img src="images/device-on-plant.png" alt="People with blurred faces standing around a table with a potted plant that has the device attached" loading="lazy"><figcaption>The device mounted on a potted plant, ready for use.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 12"><img src="images/Home.png" alt="Home dashboard with live readings for a monitored plant" loading="lazy"><figcaption>Home: live readings from a device for the plant it monitors, including soil moisture, temperature, humidity, light and battery.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 12"><img src="images/Device%20Management.png" alt="Device management table listing registered sensor devices" loading="lazy"><figcaption>Device management: registered sensor devices with their status, battery level, last updates, and edit, delete and history actions.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="7 of 12"><img src="images/Device%20History.png" alt="Sensor history page with average conditions and irrigation suggestions" loading="lazy"><figcaption>Sensor history: average conditions compared with the plant’s ideal range, plus cultivation and irrigation suggestions.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="8 of 12"><img src="images/Device%20History%202.png" alt="Line chart of soil moisture, temperature, humidity and light over time" loading="lazy"><figcaption>Sensor data over time: a chart of soil moisture, temperature, humidity and light readings with adjustable granularity.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="9 of 12"><img src="images/Device%20History%203.png" alt="Recommended plants ranked by crop score and suitability" loading="lazy"><figcaption>Plant recommendations: crops ranked by crop score and suitability, based on the device’s average sensor data.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="10 of 12"><img src="images/Plant%20Database.png" alt="Plant database with search and season filter" loading="lazy"><figcaption>Plant database: browse and search crops, with a season filter.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="11 of 12"><img src="images/Plant%20Details.png" alt="Plant details page showing ideal ranges and cultivation tips" loading="lazy"><figcaption>Plant details: ideal soil moisture, temperature, humidity and light ranges, with cultivation and propagation tips.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="12 of 12"><img src="images/Forum.png" alt="Community forum with threads and category filters" loading="lazy"><figcaption>Community forum: users can start threads, filter by category and share harvests and questions.</figcaption></figure>
           </div>
           <button class="car-btn prev" type="button" aria-label="Previous screenshot">‹</button>
           <button class="car-btn next" type="button" aria-label="Next screenshot">›</button>
-          <div class="car-bar"><span class="car-count" aria-live="polite">1 / 8</span><div class="car-dots"></div></div>
+          <div class="car-bar"><span class="car-count" aria-live="polite">1 / 12</span><div class="car-dots"></div></div>
         </div>
         <div class="cap-body">
           <h3>Smart Farming Solutions for Sustainable Urban Agriculture in Metro Manila</h3>
           <p class="muted">A group capstone project for the Bachelor of Science in Information Systems at De La Salle College of Saint Benilde, completed with three groupmates. The project is a Centralized Farm Management Dashboard, an IoT-integrated platform that helps urban farmers monitor their plants and make better decisions.</p>
           <p class="muted">IoT sensors and weather APIs track soil moisture, temperature, humidity and light. The system compares these readings against a plant database to recommend suitable crops and irrigation schedules, with automated alerts and cloud storage behind a web and mobile dashboard. It was developed using the Waterfall Software Development Lifecycle.</p>
-          <p class="muted"><strong>My role:</strong> I was mainly responsible for the device itself. It is built around an ESP8266 microcontroller connected to a capacitive soil moisture sensor, a BH1750 light (lux) sensor and a DHT22 temperature and humidity sensor, and it runs on a rechargeable 18650 lithium battery with a power switch. The ESP8266 reads the sensors and sends the data over Wi-Fi through AWS to our database, which feeds the dashboard. I also helped develop both the database and the website.</p>
+          <p class="muted"><strong>My role:</strong> I was mainly responsible for the device itself. It is built around an ESP8266 microcontroller connected to a capacitive soil moisture sensor, a BH1750 light (lux) sensor and a DHT temperature and humidity sensor, and it runs on a rechargeable 18650 lithium battery with a power switch. The ESP8266 reads the sensors and sends the data over Wi-Fi through AWS to our database, which feeds the dashboard. I also helped develop both the database and the website.</p>
           <ul class="tags"><li>IoT</li><li>ESP8266</li><li>Soil moisture, lux, temperature &amp; humidity sensors</li><li>Web &amp; mobile dashboard</li><li>Weather APIs</li><li>AWS</li><li>Database</li><li>Waterfall SDLC</li></ul>
           <div class="links"><a href="Smart%20Farming%20Solutions%20for%20Sustainable%20Urban%20Agriculture%20in%20Metro%20Manila.docx" download="Smart Farming Solutions for Sustainable Urban Agriculture in Metro Manila.docx">Download capstone paper (DOCX)</a></div>
         </div>
@@ -395,6 +402,11 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
         </ul>
         </li>
       </ul>
+    </section>
+
+    <section id="hobbies" aria-labelledby="hob-h">
+      <h2 id="hob-h">Hobbies</h2>
+      <p class="muted lead">Write about the things you enjoy outside of school and work, and what they say about you or teach you.</p>
     </section>
 
     <section id="resume" class="resume" aria-labelledby="resume-h">
@@ -423,7 +435,8 @@ button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
         <ul>
           <li>Performed manual and regression testing and validated AI-powered image recognition features.</li>
           <li>Created and executed test cases; identified, documented, and reported software defects.</li>
-          <li>Verified database records with SQL and tested APIs with Postman.</li>
+          <li>Verified database records with SQL.</li>
+          <li>Tested various modules, user accounts with different user roles, and APIs with Postman.</li>
           <li>Reviewed requirements and technical documentation against system functionality.</li>
         </ul>
 
